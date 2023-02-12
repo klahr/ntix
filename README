@@ -1,0 +1,28 @@
+Noteix
+======
+
+Hierarchical note-taking application inspired by pass: the standard unix password manager (https://www.passwordstore.org).
+
+ToDo:
+[ ] git synchronization
+[ ] tab completion
+[ ] man page
+
+Usage
+=====
+	notix init
+	  Initialize the storage in ~/.notix.
+	notix insert <project> <note>
+	  Add a new Project and/or Note.
+	notix rm <project> [note]
+	  Remove Note or Project.
+	notix show <project> <note>
+	  Display the Note in the terminal.
+	notix ls
+	  List Projects and Notes.
+	notix edit <project> <note>
+	  Edit the Note with default editor.
+	notix help
+	  Show this text.
+	notix version
+	  Show version number.
