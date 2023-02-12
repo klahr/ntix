@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 
 VERSION="0.1.0"
-PROGRAM="${0##*/}"
 EXTENSION="md"
 NOTIX_STORE="${HOME}/.notix"
 
@@ -15,7 +14,7 @@ on_edit() {
 	if [ -f "$NOTE_PATH" ] ; then
 		"${VISUAL:-${EDITOR:-vi}}" "$NOTE_PATH"
 	else
-		echo_err "$1/$2 does not exists"
+		echo_err "$1/$2 does not exists."
 	fi
 }
 
@@ -29,7 +28,7 @@ on_init() {
 }
 
 on_insert() {
-	if [ -z $1 ] | [ -z $2 ]; then
+	if [ -z "$1" ] | [ -z "$2" ]; then
 		echo_err "Missing argument(s). Try \"notix help\"."
 		exit 1
 	fi
@@ -59,7 +58,24 @@ on_ls() {
 }
 
 on_rm() {
-	# TODO: Add support to remove project.
+	if [ -z "$1" ]; then
+		echo_err "Missing argument(s). Try \"notix help\"."
+		exit 1
+	fi
+
+	if [ -z "$2" ]; then
+		if [ ! -d "$1" ] ; then
+			echo_err "$1 is not a valid project."
+			exit 1
+		fi
+		read -p "Are you sure you want to permanently delete $1? [y/N]" yn
+		case $yn in
+			y|Y) rm -r "${NOTIX_STORE}/$1" ;;
+			*) ;;
+		esac
+		return
+	fi
+
 	local NOTE_PATH="${NOTIX_STORE}/$1/$2.${EXTENSION}"
 
 	if [ -f "$NOTE_PATH" ] ; then
@@ -69,17 +85,22 @@ on_rm() {
 			*) ;;
 		esac
 	else
-		echo_err "$1/$2 does not exists"
+		echo_err "$1/$2 does not exists."
 	fi
 }
 
 on_show() {
+	if [ -z "$1" ] | [ -z "$2" ] ; then
+		echo_err "Missing argument(s). Try \"notix help\"."
+		exit 1
+	fi
+
 	local NOTE_PATH="${NOTIX_STORE}/$1/$2.${EXTENSION}"
 
 	if [ -f "$NOTE_PATH" ] ; then
 		more "$NOTE_PATH"
 	else
-		echo_err "$1/$2 does not exists"
+		echo_err "$1/$2 does not exists."
 	fi
 }
 
