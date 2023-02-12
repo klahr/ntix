@@ -9,6 +9,20 @@ echo_err() {
 }
 
 on_edit() {
+	if [ -z "$1" ] && [ -z "$2" ]; then
+		echo_err "Missing argument(s). Try \"notix help\"."
+		exit 1
+	fi
+
+	if [ -z "$2" ] ; then
+		if [ -d "$NOTIX_STORE/$1" ] ; then
+			"${VISUAL:-${EDITOR:-vi}}" "$NOTIX_STORE/$1"
+		else
+			echo_err "$1 does not exists."
+		fi
+		return
+	fi
+
 	local NOTE_PATH="${NOTIX_STORE}/$1/$2.${EXTENSION}"
 
 	if [ -f "$NOTE_PATH" ] ; then
