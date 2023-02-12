@@ -64,7 +64,7 @@ on_rm() {
 	fi
 
 	if [ -z "$2" ]; then
-		if [ ! -d "$1" ] ; then
+		if [ ! -d "${NOTIX_STORE}/$1" ] ; then
 			echo_err "$1 is not a valid project."
 			exit 1
 		fi
