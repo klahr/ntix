@@ -4,7 +4,7 @@ Noteix
 Hierarchical note-taking application inspired by pass: the standard unix password manager (https://www.passwordstore.org).
 
 ToDo:
-[ ] git synchronization
+[x] git synchronization
 [ ] tab completion
 [ ] man page
 
@@ -20,7 +20,7 @@ Usage
 	  Display the Note in the terminal.
 	noteix ls
 	  List Projects and Notes.
-	noteix edit <project> <note>
+	noteix edit <project> [note]
 	  Edit the Note with default editor.
 	noteix help
 	  Show this text.
