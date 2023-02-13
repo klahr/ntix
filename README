@@ -12,15 +12,15 @@ Usage
 =====
 	noteix init
 	  Initialize the storage in ~/.noteix.
-	noteix insert <project> <note>
+	noteix insert <project/note>
 	  Add a new Project and/or Note.
-	noteix rm <project> [note]
+	noteix rm <project|note>
 	  Remove Note or Project.
-	noteix show <project> <note>
+	noteix show <project/note>
 	  Display the Note in the terminal.
 	noteix ls
 	  List Projects and Notes.
-	noteix edit <project> [note]
+	noteix edit <project|note>
 	  Edit the Note with default editor.
 	noteix help
 	  Show this text.
