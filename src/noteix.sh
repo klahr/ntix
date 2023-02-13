@@ -57,6 +57,7 @@ on_insert() {
 	if [ ! -f "$NOTE_PATH" ] ; then
 		printf "%s\n\n" "# $2" > "$NOTE_PATH"
 		on_edit "$@"
+		git_add "$NOTE_PATH"
 	else
 		echo_err "Note already exists. Ignoring."
 	fi
@@ -82,7 +83,7 @@ on_rm() {
 			echo_err "$1 is not a valid project."
 			exit 1
 		fi
-		read -p "Are you sure you want to permanently delete $1? [y/N]" yn
+		read -p "Are you sure you want to permanently delete $1? [y/N] " yn
 		case $yn in
 			y|Y) rm -r "${NOTEIX_STORE}/$1" ;;
 			*) ;;
@@ -93,9 +94,9 @@ on_rm() {
 	local NOTE_PATH="${NOTEIX_STORE}/$1/$2.${EXTENSION}"
 
 	if [ -f "$NOTE_PATH" ] ; then
-		read -p "Are you sure you want to permanently delete $1/$2? [y/N]" yn
+		read -p "Are you sure you want to permanently delete $1/$2? [y/N] " yn
 		case $yn in
-			y|Y) rm "$NOTE_PATH" ;;
+			y|Y) git_rm "$NOTE_PATH" ;;
 			*) ;;
 		esac
 	else
@@ -147,6 +148,37 @@ on_version() {
 	echo $VERSION
 }
 
+on_git() {
+	git -C "$NOTEIX_STORE" "$@" || exit 1
+	git -C "$NOTEIX_STORE" add -A
+	git -C "$NOTEIX_STORE" commit -m "Added everything."
+}
+
+git_add() {
+	is_git_repo
+	if [ $? = 1 ] ; then
+		git -C "$NOTEIX_STORE" add "$1"
+		git -C "$NOTEIX_STORE" commit -m "Added $1."
+	fi
+}
+
+git_rm() {
+	is_git_repo
+	if [ $? = 1 ] ; then
+		git -C "$NOTEIX_STORE" rm "$1"
+		git -C "$NOTEIX_STORE" commit -m "Removed $1."
+	else
+		rm "$1"
+	fi
+}
+
+is_git_repo() {
+	if git -C "$NOTEIX_STORE" rev-parse --git-dir > /dev/null 2>&1; then
+		return 1
+	fi
+	return 0
+}
+
 on_else() {
 	on_ls
 }
@@ -160,6 +192,7 @@ case "$1" in
 	rm) shift;		on_rm "$@" ;;
 	show) shift;	on_show "$@" ;;
 	version) shift;	on_version ;;
+	git) shift;		on_git "$@" ;;
 	*)				on_else ;;
 esac
 
