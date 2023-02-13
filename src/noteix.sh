@@ -2,7 +2,7 @@
 
 VERSION="0.1.0"
 EXTENSION="md"
-NOTIX_STORE="${HOME}/.notix"
+NOTEIX_STORE="${HOME}/.noteix"
 
 echo_err() {
 	echo "error: $@" 1>&2;
@@ -10,20 +10,20 @@ echo_err() {
 
 on_edit() {
 	if [ -z "$1" ] && [ -z "$2" ] ; then
-		echo_err "Missing argument(s). Try \"notix help\"."
+		echo_err "Missing argument(s). Try \"noteix help\"."
 		exit 1
 	fi
 
 	if [ -z "$2" ] ; then
-		if [ -d "$NOTIX_STORE/$1" ] ; then
-			"${VISUAL:-${EDITOR:-vi}}" "$NOTIX_STORE/$1"
+		if [ -d "$NOTEIX_STORE/$1" ] ; then
+			"${VISUAL:-${EDITOR:-vi}}" "$NOTEIX_STORE/$1"
 		else
 			echo_err "$1 does not exists."
 		fi
 		return
 	fi
 
-	local NOTE_PATH="${NOTIX_STORE}/$1/$2.${EXTENSION}"
+	local NOTE_PATH="${NOTEIX_STORE}/$1/$2.${EXTENSION}"
 
 	if [ -f "$NOTE_PATH" ] ; then
 		"${VISUAL:-${EDITOR:-vi}}" "$NOTE_PATH"
@@ -33,22 +33,22 @@ on_edit() {
 }
 
 on_init() {
-	if [ ! -d "$NOTIX_STORE" ] ; then
-		mkdir -p "$NOTIX_STORE"
-		echo "Notix initialized."
+	if [ ! -d "$NOTEIX_STORE" ] ; then
+		mkdir -p "$NOTEIX_STORE"
+		echo "Noteix initialized."
 	else
-		echo_err "Notix has already been initialized."
+		echo_err "Noteix has already been initialized."
 	fi
 }
 
 on_insert() {
 	if [ -z "$1" ] | [ -z "$2" ] ; then
-		echo_err "Missing argument(s). Try \"notix help\"."
+		echo_err "Missing argument(s). Try \"noteix help\"."
 		exit 1
 	fi
 
-	local PROJECT_PATH="${NOTIX_STORE}/$1"
-	local NOTE_PATH="${NOTIX_STORE}/$1/$2.${EXTENSION}"
+	local PROJECT_PATH="${NOTEIX_STORE}/$1"
+	local NOTE_PATH="${NOTEIX_STORE}/$1/$2.${EXTENSION}"
 
 	if [ ! -d "$PROJECT_PATH" ] ; then
 		mkdir -p "$PROJECT_PATH"
@@ -63,34 +63,34 @@ on_insert() {
 }
 
 on_ls() {
-	if [ ! -d "$NOTIX_STORE" ] ; then
-		echo Error: no projects and notes. Try \"notix init\".
+	if [ ! -d "$NOTEIX_STORE" ] ; then
+		echo Error: no projects and notes. Try \"noteix init\".
 	else
 		echo "Projects and Notes"
-		tree --noreport -C "$NOTIX_STORE" | tail -n +2 | sed 's/\..*//'
+		tree --noreport -C "$NOTEIX_STORE" | tail -n +2 | sed 's/\..*//'
 	fi
 }
 
 on_rm() {
 	if [ -z "$1" ] ; then
-		echo_err "Missing argument(s). Try \"notix help\"."
+		echo_err "Missing argument(s). Try \"noteix help\"."
 		exit 1
 	fi
 
 	if [ -z "$2" ] ; then
-		if [ ! -d "${NOTIX_STORE}/$1" ] ; then
+		if [ ! -d "${NOTEIX_STORE}/$1" ] ; then
 			echo_err "$1 is not a valid project."
 			exit 1
 		fi
 		read -p "Are you sure you want to permanently delete $1? [y/N]" yn
 		case $yn in
-			y|Y) rm -r "${NOTIX_STORE}/$1" ;;
+			y|Y) rm -r "${NOTEIX_STORE}/$1" ;;
 			*) ;;
 		esac
 		return
 	fi
 
-	local NOTE_PATH="${NOTIX_STORE}/$1/$2.${EXTENSION}"
+	local NOTE_PATH="${NOTEIX_STORE}/$1/$2.${EXTENSION}"
 
 	if [ -f "$NOTE_PATH" ] ; then
 		read -p "Are you sure you want to permanently delete $1/$2? [y/N]" yn
@@ -105,11 +105,11 @@ on_rm() {
 
 on_show() {
 	if [ -z "$1" ] | [ -z "$2" ] ; then
-		echo_err "Missing argument(s). Try \"notix help\"."
+		echo_err "Missing argument(s). Try \"noteix help\"."
 		exit 1
 	fi
 
-	local NOTE_PATH="${NOTIX_STORE}/$1/$2.${EXTENSION}"
+	local NOTE_PATH="${NOTEIX_STORE}/$1/$2.${EXTENSION}"
 
 	if [ -f "$NOTE_PATH" ] ; then
 		more "$NOTE_PATH"
@@ -120,26 +120,26 @@ on_show() {
 
 on_help() {
 	echo "==========================="
-	echo "notix $VERSION"
+	echo "noteix $VERSION"
 	echo "author: klarre@unix-like.se"
 	echo "==========================="
 	echo
 	echo "usage:"
-	echo "  notix init"
-	echo "    Initialize the storage in ~/.notix."
-	echo "  notix insert <project> <note>"
+	echo "  noteix init"
+	echo "    Initialize the storage in ~/.noteix."
+	echo "  noteix insert <project> <note>"
 	echo "    Add a new Project and/or Note."
-	echo "  notix rm <project> [note]"
+	echo "  noteix rm <project> [note]"
 	echo "    Remove Note or Project."
-	echo "  notix show <project> <note>"
+	echo "  noteix show <project> <note>"
 	echo "    Display the Note in the terminal."
-	echo "  notix ls"
+	echo "  noteix ls"
 	echo "    List Projects and Notes."
-	echo "  notix edit <project> <note>"
+	echo "  noteix edit <project> <note>"
 	echo "    Edit the Note with default editor."
-	echo "  notix help"
+	echo "  noteix help"
 	echo "    Show this text."
-	echo "  notix version"
+	echo "  noteix version"
 	echo "    Show version number."
 }
 

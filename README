@@ -10,19 +10,19 @@ ToDo:
 
 Usage
 =====
-	notix init
-	  Initialize the storage in ~/.notix.
-	notix insert <project> <note>
+	noteix init
+	  Initialize the storage in ~/.noteix.
+	noteix insert <project> <note>
 	  Add a new Project and/or Note.
-	notix rm <project> [note]
+	noteix rm <project> [note]
 	  Remove Note or Project.
-	notix show <project> <note>
+	noteix show <project> <note>
 	  Display the Note in the terminal.
-	notix ls
+	noteix ls
 	  List Projects and Notes.
-	notix edit <project> <note>
+	noteix edit <project> <note>
 	  Edit the Note with default editor.
-	notix help
+	noteix help
 	  Show this text.
-	notix version
+	noteix version
 	  Show version number.
