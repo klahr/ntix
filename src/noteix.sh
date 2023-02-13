@@ -18,6 +18,8 @@ on_edit() {
 
 	if [ -f "$NOTE_PATH" ] ; then
 		"${VISUAL:-${EDITOR:-vi}}" "$NOTE_PATH"
+	elif [ -d "$NOTEIX_STORE/$1" ] ; then
+		"${VISUAL:-${EDITOR:-vi}}" "$NOTEIX_STORE/$1"
 	else
 		echo_err "$1 does not exists."
 	fi
@@ -70,10 +72,10 @@ on_rm() {
 	fi
 
 	absolute_path=""
-	if [ -d "$NOTEIX_STORE/$1" ] ; then
-		absolute_path="$NOTEIX_STORE/$1"
-	elif [ -f "$NOTEIX_STORE/$1.$EXTENSION" ] ; then
+	if [ -f "$NOTEIX_STORE/$1.$EXTENSION" ] ; then
 		absolute_path="$NOTEIX_STORE/$1.$EXTENSION"
+	elif [ -d "$NOTEIX_STORE/$1" ] ; then
+		absolute_path="$NOTEIX_STORE/$1"
 	else
 		echo_err "$1 does not exists."
 		exit 1
@@ -110,15 +112,15 @@ on_help() {
 	echo "usage:"
 	echo "  noteix init"
 	echo "    Initialize the storage in ~/.noteix."
-	echo "  noteix insert <project> <note>"
+	echo "  noteix insert <project/note>"
 	echo "    Add a new Project and/or Note."
-	echo "  noteix rm <project> [note]"
+	echo "  noteix rm <project|note>"
 	echo "    Remove Note or Project."
-	echo "  noteix show <project> <note>"
+	echo "  noteix show <project/note>"
 	echo "    Display the Note in the terminal."
 	echo "  noteix ls"
 	echo "    List Projects and Notes."
-	echo "  noteix edit <project> <note>"
+	echo "  noteix edit <project|note>"
 	echo "    Edit the Note with default editor."
 	echo "  noteix help"
 	echo "    Show this text."
