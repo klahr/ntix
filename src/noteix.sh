@@ -89,17 +89,17 @@ on_rm() {
 }
 
 on_show() {
-	if [ -z "$1" ] | [ -z "$2" ] ; then
-		echo_err "Missing argument(s). Try \"noteix help\"."
+	if [ -z "$1" ] ; then
+		echo_err "Missing argument. Try \"noteix help\"."
 		exit 1
 	fi
 
-	local NOTE_PATH="${NOTEIX_STORE}/$1/$2.${EXTENSION}"
+	local NOTE_PATH="${NOTEIX_STORE}/$1.${EXTENSION}"
 
 	if [ -f "$NOTE_PATH" ] ; then
 		more "$NOTE_PATH"
 	else
-		echo_err "$1/$2 does not exists."
+		echo_err "$1 does not exists."
 	fi
 }
 
