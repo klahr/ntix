@@ -9,7 +9,7 @@ echo_err() {
 }
 
 on_edit() {
-	if [ -z "$1" ] && [ -z "$2" ]; then
+	if [ -z "$1" ] && [ -z "$2" ] ; then
 		echo_err "Missing argument(s). Try \"notix help\"."
 		exit 1
 	fi
@@ -42,7 +42,7 @@ on_init() {
 }
 
 on_insert() {
-	if [ -z "$1" ] | [ -z "$2" ]; then
+	if [ -z "$1" ] | [ -z "$2" ] ; then
 		echo_err "Missing argument(s). Try \"notix help\"."
 		exit 1
 	fi
@@ -72,12 +72,12 @@ on_ls() {
 }
 
 on_rm() {
-	if [ -z "$1" ]; then
+	if [ -z "$1" ] ; then
 		echo_err "Missing argument(s). Try \"notix help\"."
 		exit 1
 	fi
 
-	if [ -z "$2" ]; then
+	if [ -z "$2" ] ; then
 		if [ ! -d "${NOTIX_STORE}/$1" ] ; then
 			echo_err "$1 is not a valid project."
 			exit 1
