@@ -9,26 +9,17 @@ echo_err() {
 }
 
 on_edit() {
-	if [ -z "$1" ] && [ -z "$2" ] ; then
-		echo_err "Missing argument(s). Try \"noteix help\"."
+	if [ -z "$1" ] ; then
+		echo_err "Missing argument. Try \"noteix help\"."
 		exit 1
 	fi
 
-	if [ -z "$2" ] ; then
-		if [ -d "$NOTEIX_STORE/$1" ] ; then
-			"${VISUAL:-${EDITOR:-vi}}" "$NOTEIX_STORE/$1"
-		else
-			echo_err "$1 does not exists."
-		fi
-		return
-	fi
-
-	local NOTE_PATH="${NOTEIX_STORE}/$1/$2.${EXTENSION}"
+	local NOTE_PATH="${NOTEIX_STORE}/$1.${EXTENSION}"
 
 	if [ -f "$NOTE_PATH" ] ; then
 		"${VISUAL:-${EDITOR:-vi}}" "$NOTE_PATH"
 	else
-		echo_err "$1/$2 does not exists."
+		echo_err "$1 does not exists."
 	fi
 }
 
@@ -42,20 +33,20 @@ on_init() {
 }
 
 on_insert() {
-	if [ -z "$1" ] | [ -z "$2" ] ; then
+	if [ -z "$1" ] ; then
 		echo_err "Missing argument(s). Try \"noteix help\"."
 		exit 1
 	fi
 
-	local PROJECT_PATH="${NOTEIX_STORE}/$1"
-	local NOTE_PATH="${NOTEIX_STORE}/$1/$2.${EXTENSION}"
+	local NOTE_PATH="${NOTEIX_STORE}/$1.${EXTENSION}"
+	local PROJECT_PATH="$(dirname "$NOTE_PATH")"
 
 	if [ ! -d "$PROJECT_PATH" ] ; then
 		mkdir -p "$PROJECT_PATH"
 	fi
 
 	if [ ! -f "$NOTE_PATH" ] ; then
-		printf "%s\n\n" "# $2" > "$NOTE_PATH"
+		printf "%s\n\n" "# $(basename "$1")" > "$NOTE_PATH"
 		on_edit "$@"
 		git_add "$NOTE_PATH"
 	else
@@ -74,34 +65,25 @@ on_ls() {
 
 on_rm() {
 	if [ -z "$1" ] ; then
-		echo_err "Missing argument(s). Try \"noteix help\"."
+		echo_err "Missing argument. Try \"noteix help\"."
 		exit 1
 	fi
 
-	if [ -z "$2" ] ; then
-		if [ ! -d "${NOTEIX_STORE}/$1" ] ; then
-			echo_err "$1 is not a valid project."
-			exit 1
-		fi
-		read -p "Are you sure you want to permanently delete $1? [y/N] " yn
-		case $yn in
-			y|Y) rm -r "${NOTEIX_STORE}/$1" ;;
-			*) ;;
-		esac
-		return
-	fi
-
-	local NOTE_PATH="${NOTEIX_STORE}/$1/$2.${EXTENSION}"
-
-	if [ -f "$NOTE_PATH" ] ; then
-		read -p "Are you sure you want to permanently delete $1/$2? [y/N] " yn
-		case $yn in
-			y|Y) git_rm "$NOTE_PATH" ;;
-			*) ;;
-		esac
+	absolute_path=""
+	if [ -d "$NOTEIX_STORE/$1" ] ; then
+		absolute_path="$NOTEIX_STORE/$1"
+	elif [ -f "$NOTEIX_STORE/$1.$EXTENSION" ] ; then
+		absolute_path="$NOTEIX_STORE/$1.$EXTENSION"
 	else
-		echo_err "$1/$2 does not exists."
+		echo_err "$1 does not exists."
+		exit 1
 	fi
+
+	read -p "Are you sure you want to permanently delete $1? [y/N] " yn
+	case $yn in
+		y|Y) git_rm "$absolute_path" ;;
+		*) ;;
+	esac
 }
 
 on_show() {
@@ -165,10 +147,18 @@ git_add() {
 git_rm() {
 	is_git_repo
 	if [ $? = 1 ] ; then
-		git -C "$NOTEIX_STORE" rm "$1"
+		if [ -d "$1" ] ; then
+			git -C "$NOTEIX_STORE" rm -r "$1"
+		else
+			git -C "$NOTEIX_STORE" rm "$1"
+		fi
 		git -C "$NOTEIX_STORE" commit -m "Removed $1."
 	else
-		rm "$1"
+		if [ -d "$1" ] ; then
+			rm -r "$1"
+		else
+			rm "$1"
+		fi
 	fi
 }
 
