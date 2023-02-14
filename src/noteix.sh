@@ -18,8 +18,10 @@ on_edit() {
 
 	if [ -f "$NOTE_PATH" ] ; then
 		"${VISUAL:-${EDITOR:-vi}}" "$NOTE_PATH"
+		git -C "$NOTEIX_STORE" commit -a -m "Added everything."
 	elif [ -d "$NOTEIX_STORE/$1" ] ; then
 		"${VISUAL:-${EDITOR:-vi}}" "$NOTEIX_STORE/$1"
+		git -C "$NOTEIX_STORE" commit -a -m "Added everything."
 	else
 		echo_err "$1 does not exists."
 	fi
