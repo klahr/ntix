@@ -99,7 +99,7 @@ on_show() {
 	local NOTE_PATH="${NOTEIX_STORE}/$1.${EXTENSION}"
 
 	if [ -f "$NOTE_PATH" ] ; then
-		more "$NOTE_PATH"
+		cat "$NOTE_PATH"
 	else
 		echo_err "$1 does not exists."
 	fi
