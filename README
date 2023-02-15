@@ -6,23 +6,26 @@ Hierarchical note-taking application inspired by pass: the standard unix passwor
 ToDo:
 [x] git synchronization
 [ ] tab completion
-[ ] man page
+[x] man page
+[ ] install script for AUR
 
 Usage
 =====
-	noteix init
+	ntix init
 	  Initialize the storage in ~/.noteix.
-	noteix insert <project/note>
+	ntix insert <project/note>
 	  Add a new Project and/or Note.
-	noteix rm <project|note>
+	ntix rm <project|note>
 	  Remove Note or Project.
-	noteix show <project/note>
+	ntix show <project/note>
 	  Display the Note in the terminal.
-	noteix ls
+	ntix ls
 	  List Projects and Notes.
-	noteix edit <project|note>
+	ntix edit <project|note>
 	  Edit the Note with default editor.
-	noteix help
+	ntix help
 	  Show this text.
-	noteix version
+	ntix version
 	  Show version number.
+
+Run "man ntix" for usage example.
