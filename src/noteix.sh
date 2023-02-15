@@ -18,10 +18,10 @@ on_edit() {
 
 	if [ -f "$NOTE_PATH" ] ; then
 		"${VISUAL:-${EDITOR:-vi}}" "$NOTE_PATH"
-		git -C "$NOTEIX_STORE" commit -a -m "Added everything."
+		git_add_all
 	elif [ -d "$NOTEIX_STORE/$1" ] ; then
 		"${VISUAL:-${EDITOR:-vi}}" "$NOTEIX_STORE/$1"
-		git -C "$NOTEIX_STORE" commit -a -m "Added everything."
+		git_add_all
 	else
 		echo_err "$1 does not exists."
 	fi
@@ -147,6 +147,14 @@ git_add() {
 		git -C "$NOTEIX_STORE" commit -m "Added $1."
 	fi
 }
+
+git_add_all() {
+	is_git_repo
+	if [ $? = 1 ] ; then
+		git -C "$NOTEIX_STORE" commit -a -m "Added everything."
+	fi
+}
+
 
 git_rm() {
 	is_git_repo
