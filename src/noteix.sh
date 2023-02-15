@@ -112,21 +112,21 @@ on_help() {
 	echo "==========================="
 	echo
 	echo "usage:"
-	echo "  noteix init"
+	echo "  ntix init"
 	echo "    Initialize the storage in ~/.noteix."
-	echo "  noteix insert <project/note>"
+	echo "  ntix insert <project/note>"
 	echo "    Add a new Project and/or Note."
-	echo "  noteix rm <project|note>"
+	echo "  ntix rm <project|note>"
 	echo "    Remove Note or Project."
-	echo "  noteix show <project/note>"
+	echo "  ntix show <project/note>"
 	echo "    Display the Note in the terminal."
-	echo "  noteix ls"
+	echo "  ntix ls"
 	echo "    List Projects and Notes."
-	echo "  noteix edit <project|note>"
+	echo "  ntix edit <project|note>"
 	echo "    Edit the Note with default editor."
-	echo "  noteix help"
+	echo "  ntix help"
 	echo "    Show this text."
-	echo "  noteix version"
+	echo "  ntix version"
 	echo "    Show version number."
 }
 
@@ -187,10 +187,10 @@ on_else() {
 
 case "$1" in
 	edit) shift;	on_edit "$@" ;;
-	help) shift;	on_help ;;
-	init) shift;	on_init ;;
+	help)						on_help ;;
+	init)						on_init ;;
 	insert) shift;	on_insert "$@" ;;
-	ls) shift;		on_ls ;;
+	ls)						on_ls ;;
 	rm) shift;		on_rm "$@" ;;
 	show) shift;	on_show "$@" ;;
 	version) shift;	on_version ;;
