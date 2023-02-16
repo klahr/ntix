@@ -44,7 +44,12 @@ _ntix_complete() {
 				fi
 
 				item="${item%.md}"
-				COMPREPLY+=("${item#$NOTEIX_STORE}")
+				if [[ $item = *" "* ]]; then
+					COMPREPLY+=("\"${item#$NOTEIX_STORE}\"")
+				else
+					COMPREPLY+=("${item#$NOTEIX_STORE}")
+				fi
+
 				if [[ $i -eq 0 ]]; then
 					first_item=$item
 				fi
