@@ -9,17 +9,17 @@ echo_err() {
 }
 
 on_edit() {
-	if [ -z "$1" ] ; then
+	if [ -z "$1" ]; then
 		echo_err "Missing argument. Try \"noteix help\"."
 		exit 1
 	fi
 
 	local NOTE_PATH="${NOTEIX_STORE}/$1.${EXTENSION}"
 
-	if [ -f "$NOTE_PATH" ] ; then
+	if [ -f "$NOTE_PATH" ]; then
 		"${VISUAL:-${EDITOR:-vi}}" "$NOTE_PATH"
 		git_add_all
-	elif [ -d "$NOTEIX_STORE/$1" ] ; then
+	elif [ -d "$NOTEIX_STORE/$1" ]; then
 		"${VISUAL:-${EDITOR:-vi}}" "$NOTEIX_STORE/$1"
 		git_add_all
 	else
@@ -28,7 +28,7 @@ on_edit() {
 }
 
 on_init() {
-	if [ ! -d "$NOTEIX_STORE" ] ; then
+	if [ ! -d "$NOTEIX_STORE" ]; then
 		mkdir -p "$NOTEIX_STORE"
 		echo "Noteix initialized."
 	else
@@ -37,7 +37,7 @@ on_init() {
 }
 
 on_insert() {
-	if [ -z "$1" ] ; then
+	if [ -z "$1" ]; then
 		echo_err "Missing argument(s). Try \"noteix help\"."
 		exit 1
 	fi
@@ -45,11 +45,11 @@ on_insert() {
 	local NOTE_PATH="${NOTEIX_STORE}/$1.${EXTENSION}"
 	local PROJECT_PATH="$(dirname "$NOTE_PATH")"
 
-	if [ ! -d "$PROJECT_PATH" ] ; then
+	if [ ! -d "$PROJECT_PATH" ]; then
 		mkdir -p "$PROJECT_PATH"
 	fi
 
-	if [ ! -f "$NOTE_PATH" ] ; then
+	if [ ! -f "$NOTE_PATH" ]; then
 		printf "%s\n\n" "# $(basename "$1")" > "$NOTE_PATH"
 		on_edit "$@"
 		git_add "$NOTE_PATH"
@@ -59,7 +59,7 @@ on_insert() {
 }
 
 on_ls() {
-	if [ ! -d "$NOTEIX_STORE" ] ; then
+	if [ ! -d "$NOTEIX_STORE" ]; then
 		echo Error: no projects and notes. Try \"noteix init\".
 	else
 		echo "Projects and Notes"
@@ -68,15 +68,15 @@ on_ls() {
 }
 
 on_rm() {
-	if [ -z "$1" ] ; then
+	if [ -z "$1" ]; then
 		echo_err "Missing argument. Try \"noteix help\"."
 		exit 1
 	fi
 
 	absolute_path=""
-	if [ -f "$NOTEIX_STORE/$1.$EXTENSION" ] ; then
+	if [ -f "$NOTEIX_STORE/$1.$EXTENSION" ]; then
 		absolute_path="$NOTEIX_STORE/$1.$EXTENSION"
-	elif [ -d "$NOTEIX_STORE/$1" ] ; then
+	elif [ -d "$NOTEIX_STORE/$1" ]; then
 		absolute_path="$NOTEIX_STORE/$1"
 	else
 		echo_err "$1 does not exists."
@@ -91,14 +91,14 @@ on_rm() {
 }
 
 on_show() {
-	if [ -z "$1" ] ; then
+	if [ -z "$1" ]; then
 		echo_err "Missing argument. Try \"noteix help\"."
 		exit 1
 	fi
 
 	local NOTE_PATH="${NOTEIX_STORE}/$1.${EXTENSION}"
 
-	if [ -f "$NOTE_PATH" ] ; then
+	if [ -f "$NOTE_PATH" ]; then
 		cat "$NOTE_PATH"
 	else
 		echo_err "$1 does not exists."
@@ -142,7 +142,7 @@ on_git() {
 
 git_add() {
 	is_git_repo
-	if [ $? = 1 ] ; then
+	if [ $? = 1 ]; then
 		git -C "$NOTEIX_STORE" add "$1"
 		git -C "$NOTEIX_STORE" commit -m "Added $1."
 	fi
@@ -150,7 +150,7 @@ git_add() {
 
 git_add_all() {
 	is_git_repo
-	if [ $? = 1 ] ; then
+	if [ $? = 1 ]; then
 		git -C "$NOTEIX_STORE" commit -a -m "Added everything."
 	fi
 }
@@ -158,15 +158,15 @@ git_add_all() {
 
 git_rm() {
 	is_git_repo
-	if [ $? = 1 ] ; then
-		if [ -d "$1" ] ; then
+	if [ $? = 1 ]; then
+		if [ -d "$1" ]; then
 			git -C "$NOTEIX_STORE" rm -r "$1"
 		else
 			git -C "$NOTEIX_STORE" rm "$1"
 		fi
 		git -C "$NOTEIX_STORE" commit -m "Removed $1."
 	else
-		if [ -d "$1" ] ; then
+		if [ -d "$1" ]; then
 			rm -r "$1"
 		else
 			rm "$1"
