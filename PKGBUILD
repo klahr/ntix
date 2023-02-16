@@ -3,7 +3,7 @@
 pkgname='ntix'
 pkgver=0.1.0
 pkgrel=1
-pkgdesc="A note-taking application git synchronization support."
+pkgdesc="This hierarchical note-talking application syncs with Git for version control. The user-friendly command-line interface makes organizing notes easy."
 arch=('any')
 url="https://git.sr.ht/~klahr/ntix"
 license=('GPL2')

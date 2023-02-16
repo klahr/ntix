@@ -3,29 +3,29 @@
 % February 2023
 
 # NAME
-ntix - Hierarchical note-taking application with git synchronization support.
+ntix
 
 # SYNOPSIS
 **ntix** [*COMMAND*] [*ARGUMENT*]
 
 # DESCRIPTION
-**ntix** My Description.
+**ntix** This hierarchical note-talking application syncs with Git for version control. The user-friendly command-line interface makes organizing notes easy.
 
 # COMMANDS
 **init**
-: Initializes the folder.
+: Initializes the note storage (~/.ntix).
 
 **insert**
-: Adds a new note.
+: Adds a new note. Separate project and note by a slash.
 
 **rm**
 : Removes a note.
 
 **show**
-: Print a note the screen.
+: Prints a note to the screen.
 
 **ls**
-: Print all projects and notes.
+: Prints all projects and notes.
 
 **edit**
 : Opens a note in your configured editor (VISUAL, EDITOR, vi).
@@ -34,7 +34,7 @@ ntix - Hierarchical note-taking application with git synchronization support.
 : Show help.
 
 **version**
-: Print application version to screen.
+: Prints the application version to the screen.
 
 # EXAMPLE
 ```

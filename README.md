@@ -1,16 +1,11 @@
 ntix
 ====
 
-Hierarchical note-taking application inspired by pass: the standard unix password manager (https://www.passwordstore.org).
-
-ToDo:
-[x] git synchronization
-[ ] tab completion
-[x] man page
-[ ] install script for AUR
+This note-taking app is designed for simple organization. With Git synchronization, users can easily track changes and work together on notes. The app also supports hierarchical note-taking, allowing users to create nested sub-notes to better structure their ideas. The app's intuitive interface inspired by pass, make it an ideal choice for individuals and professionals who need a reliable and flexible tool to manage their notes.
 
 Usage
 =====
+
 	ntix init
 	  Initialize the storage in ~/.ntix.
 	ntix insert <project/note>
@@ -28,4 +23,4 @@ Usage
 	ntix version
 	  Show version number.
 
-Run "man ntix" for usage example.
+Run "man ntix" for more details.
