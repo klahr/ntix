@@ -1,8 +1,6 @@
 # Maintainer: Joachim Klahr <klarre@unix-like.se>
-# Contributor: Joachim Klahr <klarre@unix-like.se>
 
-pkgname=ntix
-_pkgname=ntix
+pkgname='ntix'
 pkgver=0.1.0
 pkgrel=1
 pkgdesc="A note-taking application git synchronization support."
@@ -10,11 +8,12 @@ arch=('i686' 'x86_64')
 url="https://git.sr.ht/~klahr/ntix"
 license=('GPL2')
 groups=()
-depends=(tree)
+depends=()
 makedepends=()
 checkdepends=()
-optdepends=(bash-completion)
-provides=(ntix)
+optdepends=('tree'
+            'bash-completion')
+provides=()
 conflicts=()
 replaces=()
 backup=()
@@ -25,7 +24,7 @@ md5sums=('SKIP')
 validpgpkeys=()
 
 package() {
-	cd "${_pkgname}"
+	cd "${pkgname}"
 	rm -rf "${pkgdir}/opt/${pkgname}/ntix"
 	mkdir -p "${pkgdir}/opt/${pkgname}/ntix"
 	install -Dm644 man/ntix.1 "${pkgdir}/usr/local/man/man1/ntix.1"
