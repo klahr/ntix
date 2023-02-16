@@ -7,11 +7,11 @@ _ntix_complete() {
 		COMPREPLY=($(compgen -W "git init insert rm show ls edit help version" -- $cur))
 	elif [ $COMP_CWORD -eq 2 ]; then
 		case "$prev" in show|edit|rm)
-			local NOTEIX_STORE="$HOME/.noteix/"
-			NOTEIX_STORE="${NOTEIX_STORE%/}/"
+			local NTIX_STORE="$HOME/.ntix/"
+			NTIX_STORE="${NTIX_STORE%/}/"
 			local auto_expand=${1:-0}
 			local IFS=$'\n'
-			local items=($(compgen -f $NOTEIX_STORE$cur))
+			local items=($(compgen -f $NTIX_STORE$cur))
 			local first_item=""
 			local i=0 item
 
@@ -45,9 +45,9 @@ _ntix_complete() {
 
 				item="${item%.md}"
 				if [[ $item = *" "* ]]; then
-					COMPREPLY+=("\"${item#$NOTEIX_STORE}\"")
+					COMPREPLY+=("\"${item#$NTIX_STORE}\"")
 				else
-					COMPREPLY+=("${item#$NOTEIX_STORE}")
+					COMPREPLY+=("${item#$NTIX_STORE}")
 				fi
 
 				if [[ $i -eq 0 ]]; then

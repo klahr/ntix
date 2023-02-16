@@ -1,15 +1,15 @@
-% NOTEIX(1) noteix 0.1.0
+% NTIX(1) ntix 0.1.0
 % Joachim Klahr
 % February 2023
 
 # NAME
-noteix - Hierarchical note-taking application with git synchronization support.
+ntix - Hierarchical note-taking application with git synchronization support.
 
 # SYNOPSIS
-**noteix** [*COMMAND*] [*ARGUMENT*]
+**ntix** [*COMMAND*] [*ARGUMENT*]
 
 # DESCRIPTION
-**noteix** My Description.
+**ntix** My Description.
 
 # COMMANDS
 **init**

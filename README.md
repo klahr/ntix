@@ -1,5 +1,5 @@
-Noteix
-======
+ntix
+====
 
 Hierarchical note-taking application inspired by pass: the standard unix password manager (https://www.passwordstore.org).
 
@@ -12,7 +12,7 @@ ToDo:
 Usage
 =====
 	ntix init
-	  Initialize the storage in ~/.noteix.
+	  Initialize the storage in ~/.ntix.
 	ntix insert <project/note>
 	  Add a new Project and/or Note.
 	ntix rm <project|note>
