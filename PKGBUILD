@@ -7,21 +7,10 @@ pkgdesc="This hierarchical note-talking application syncs with Git for version c
 arch=('any')
 url="https://git.sr.ht/~klahr/ntix"
 license=('GPL2')
-groups=()
-depends=()
-makedepends=()
-checkdepends=()
 optdepends=('tree'
             'bash-completion')
-provides=()
-conflicts=()
-replaces=()
-backup=()
-options=()
 source=("git+$url")
-noextract=()
 md5sums=('SKIP')
-validpgpkeys=()
 
 package() {
 	cd "${pkgname}"
