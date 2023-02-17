@@ -1,0 +1,4 @@
+pkg/
+aur/src/
+*.tar.gz
+*.tar.zst
