@@ -92,8 +92,8 @@ on_rm() {
 
 on_show() {
 	if [ -z "$1" ]; then
-		echo_err "Missing argument. Try \"ntix help\"."
-		exit 1
+		on_ls
+		return
 	fi
 
 	local NOTE_PATH="${NTIX_STORE}/$1.${EXTENSION}"
@@ -118,10 +118,8 @@ on_help() {
 	echo "    Add a new Project and/or Note."
 	echo "  ntix rm <project|note>"
 	echo "    Remove Note or Project."
-	echo "  ntix show <project/note>"
-	echo "    Display the Note in the terminal."
-	echo "  ntix ls"
-	echo "    List Projects and Notes."
+	echo "  ntix show [<project/note>]"
+	echo "    Display the Note in the terminal. No argument lists the notes."
 	echo "  ntix edit <project|note>"
 	echo "    Edit the Note with default editor."
 	echo "  ntix help"
@@ -187,13 +185,12 @@ on_else() {
 
 case "$1" in
 	edit) shift;	on_edit "$@" ;;
-	help)						on_help ;;
+	help|--help)		on_help ;;
 	init)						on_init ;;
 	insert) shift;	on_insert "$@" ;;
-	ls)						on_ls ;;
 	rm) shift;		on_rm "$@" ;;
 	show) shift;	on_show "$@" ;;
-	version) shift;	on_version ;;
+	version|--version)	on_version ;;
 	git) shift;		on_git "$@" ;;
 	*)				on_else ;;
 esac
