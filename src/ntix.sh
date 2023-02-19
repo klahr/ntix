@@ -138,6 +138,10 @@ on_git() {
 	git -C "$NTIX_STORE" commit -m "Added everything."
 }
 
+on_grep() {
+	grep -rin --color='auto' "$1" $NTIX_STORE/*/*.$EXTENSION 2>/dev/null | sed "s|$NTIX_STORE/||g" | sed "s|.$EXTENSION:|:|g" | sed "s|:| |2"
+}
+
 git_add() {
 	is_git_repo
 	if [ $? = 1 ]; then
@@ -192,6 +196,7 @@ case "$1" in
 	show) shift;	on_show "$@" ;;
 	version|--version)	on_version ;;
 	git) shift;		on_git "$@" ;;
+	grep) shift;	on_grep "$@" ;;
 	*)				on_else ;;
 esac
 
