@@ -7,7 +7,9 @@ _ntix_complete() {
 		COMPREPLY=($(compgen -W "git init insert rm show ls edit help version" -- $cur))
 	elif [ $COMP_CWORD -eq 2 ]; then
 		case "$prev" in show|edit|rm)
-			local NTIX_STORE="$HOME/.ntix/"
+			if [ -z "$NTIX_STORE" ]; then
+				NTIX_STORE="$HOME/.ntix/"
+			fi
 			NTIX_STORE="${NTIX_STORE%/}/"
 			local auto_expand=${1:-0}
 			local IFS=$'\n'

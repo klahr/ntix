@@ -2,7 +2,9 @@
 
 VERSION="0.1.0"
 EXTENSION="md"
-NTIX_STORE="${HOME}/.ntix"
+if [ -z "$NTIX_STORE" ]; then
+	NTIX_STORE="${HOME}/.ntix"
+fi
 
 echo_err() {
 	echo "error: $@" 1>&2;
