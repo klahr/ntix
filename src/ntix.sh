@@ -183,10 +183,6 @@ is_git_repo() {
 	return 0
 }
 
-on_else() {
-	on_ls
-}
-
 case "$1" in
 	edit) shift;	on_edit "$@" ;;
 	help|--help)		on_help ;;
@@ -197,7 +193,7 @@ case "$1" in
 	version|--version)	on_version ;;
 	git) shift;		on_git "$@" ;;
 	grep) shift;	on_grep "$@" ;;
-	*)				on_else ;;
+	*)				on_show "$@" ;;
 esac
 
 exit 0
